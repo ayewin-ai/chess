@@ -1,0 +1,45 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="中國象棋 Xiangqi"
+      Manufacturer="Xiangqi WinUI"
+      Version="1.0.0.0"
+      UpgradeCode="1BEBCA1A-0D52-49D9-AFA4-FD336A0D65A8"
+      Language="1028"
+      Compressed="yes"
+      InstallerVersion="500">
+
+    <SummaryInformation Description="中國象棋 (Xiangqi) 安裝程式" Manufacturer="Xiangqi WinUI" />
+
+    <MajorUpgrade DowngradeErrorMessage="已安裝較新版本的中國象棋，請先移除後再安裝。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="XiangqiWinUI" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramMenuFolder" Name="中國象棋" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)**" />
+    </ComponentGroup>
+
+    <Component Id="ApplicationShortcut" Directory="AppProgramMenuFolder" Guid="6E9E2C1A-2C36-4C7A-9C3D-6E3B6D9F9A11">
+      <Shortcut
+          Id="AppStartMenuShortcut"
+          Name="中國象棋"
+          Description="中國象棋（Xiangqi）"
+          Target="[INSTALLFOLDER]XiangqiWinUI.exe"
+          WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="CleanUpAppProgramMenuFolder" Directory="AppProgramMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\XiangqiWinUI" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="MainFeature" Title="中國象棋" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+  </Package>
+</Wix>

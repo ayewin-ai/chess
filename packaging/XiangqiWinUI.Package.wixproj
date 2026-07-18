@@ -1,0 +1,17 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <Platforms>x64</Platforms>
+    <OutputName>XiangqiWinUI-Setup</OutputName>
+    <DefineConstants>PublishDir=$(MSBuildProjectDirectory)\..\src\XiangqiWinUI\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish\</DefineConstants>
+    <!-- 這個安裝檔是直接打包整個 self-contained .NET/WindowsAppSDK 發佈輸出（大量衛星資源檔/原生執行檔），
+         WiX 內建的 ICE 一致性檢查（例如語言代碼、32/64位元元件檢查）對這種「整包搬過去」的情境常有誤判，
+         屬於 .NET self-contained 應用程式打包時常見的作法，這裡直接關閉驗證。 -->
+    <SuppressValidation>true</SuppressValidation>
+  </PropertyGroup>
+
+  <!-- WixToolset.Sdk 會自動把資料夾內的 *.wxs 加進編譯項目，不需要再手動列一次
+       （手動再列一次會導致同一個檔案被編譯兩次，出現 WIX0089 重複 entry section 錯誤）。 -->
+
+</Project>

@@ -1,0 +1,58 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 固定不隨主題變化的顏色（對應網頁版 css/style.css 的 :root 變數） -->
+    <Color x:Key="WoodDarkColor">#4A2F1C</Color>
+    <Color x:Key="WoodMidColor">#7A5230</Color>
+    <Color x:Key="Parchment1Color">#E8D3A0</Color>
+    <Color x:Key="Parchment2Color">#D9BD82</Color>
+    <Color x:Key="LineColor">#5B3A22</Color>
+    <Color x:Key="RedInkColor">#8A1C14</Color>
+    <Color x:Key="BlackInkColor">#1C1A16</Color>
+    <Color x:Key="GoldColor">#B8860B</Color>
+
+    <SolidColorBrush x:Key="WoodDarkBrush" Color="{StaticResource WoodDarkColor}" />
+    <SolidColorBrush x:Key="WoodMidBrush" Color="{StaticResource WoodMidColor}" />
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+    <SolidColorBrush x:Key="RedInkBrush" Color="{StaticResource RedInkColor}" />
+    <SolidColorBrush x:Key="BlackInkBrush" Color="{StaticResource BlackInkColor}" />
+    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColor}" />
+
+    <!-- 一律固定淺色底、深色字（例如限時秒數輸入框、棋譜清單），不隨系統深色模式切換 -->
+    <SolidColorBrush x:Key="AlwaysLightPanelBrush" Color="#FFF8E6" />
+    <SolidColorBrush x:Key="AlwaysLightPanelTextBrush" Color="{StaticResource BlackInkColor}" />
+
+    <!-- 棋盤本身固定用仿舊紙木紋色，不隨系統深色模式切換 -->
+    <LinearGradientBrush x:Key="BoardBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource Parchment1Color}" Offset="0.0" />
+        <GradientStop Color="{StaticResource Parchment2Color}" Offset="0.6" />
+        <GradientStop Color="{StaticResource Parchment1Color}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- App 外層背景固定深色（仿古氛圍），不隨系統深色模式切換 -->
+    <LinearGradientBrush x:Key="AppBackdropBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#3A2A1C" Offset="0.0" />
+        <GradientStop Color="#1C140D" Offset="1.0" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AppBackdropTextBrush" Color="#EEE0C0" />
+
+    <!-- 這些會隨系統淺色/深色模式切換，修正「深色背景配深色字看不清楚」的問題 -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="PanelBgColor">#F3E6C8</Color>
+            <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBgColor}" />
+            <SolidColorBrush x:Key="PanelTextBrush" Color="#1C1A16" />
+            <SolidColorBrush x:Key="PanelHeadingBrush" Color="#4A2F1C" />
+            <SolidColorBrush x:Key="PanelSubtextBrush" Color="#7A5230" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="PanelBgColor">#2B2117</Color>
+            <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource PanelBgColor}" />
+            <SolidColorBrush x:Key="PanelTextBrush" Color="#F0E6D2" />
+            <SolidColorBrush x:Key="PanelHeadingBrush" Color="#E8C97A" />
+            <SolidColorBrush x:Key="PanelSubtextBrush" Color="#CBB28C" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

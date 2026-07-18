@@ -1,0 +1,54 @@
+<UserControl
+    x:Class="XiangqiWinUI.Views.SetupView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border
+        Background="{ThemeResource PanelBackgroundBrush}"
+        CornerRadius="10"
+        Padding="24"
+        MaxWidth="520"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <StackPanel Spacing="18">
+            <TextBlock Text="開局設定" FontSize="22" FontWeight="Bold" Foreground="{ThemeResource PanelHeadingBrush}" />
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="選擇執棋顏色" FontWeight="Bold" Foreground="{ThemeResource PanelTextBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <RadioButton x:Name="ColorRedRadio" Content="執紅棋（先走）" GroupName="ColorGroup" IsChecked="True" />
+                    <RadioButton x:Name="ColorBlackRadio" Content="執黑棋（後走）" GroupName="ColorGroup" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="誰先下" FontWeight="Bold" Foreground="{ThemeResource PanelTextBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <RadioButton x:Name="FirstPlayerRadio" Content="玩家先手" GroupName="FirstGroup" IsChecked="True" />
+                    <RadioButton x:Name="FirstComputerRadio" Content="電腦先手" GroupName="FirstGroup" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="每步限時" FontWeight="Bold" Foreground="{ThemeResource PanelTextBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <CheckBox x:Name="TimerEnabledCheckBox" Content="啟用限時" IsChecked="True" />
+                    <TextBlock Text="秒數：" Foreground="{ThemeResource PanelTextBrush}" VerticalAlignment="Center" />
+                    <NumberBox
+                        x:Name="TimerSecondsBox"
+                        Value="30"
+                        Minimum="5"
+                        Maximum="600"
+                        SpinButtonPlacementMode="Inline"
+                        Width="110" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="StartGameButton" Content="開始對局" Style="{StaticResource AccentButtonStyle}" Click="OnStartGameClick" />
+                <Button x:Name="StartEndgameButton" Content="隨機挑戰殘局" Click="OnStartEndgameClick" />
+                <Button x:Name="ImportButton" Content="匯入存檔檔案" Click="OnImportClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

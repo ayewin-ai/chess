@@ -1,0 +1,16 @@
+# Build outputs
+bin/
+obj/
+*.pdb
+
+# Visual Studio
+.vs/
+
+# Packaged installer output (published to GitHub Releases instead of tracked in git)
+XiangqiWinUI-Setup.msi
+XiangqiWinUI-Portable/
+*.zip
+
+# User-specific files
+*.user
+*.suo

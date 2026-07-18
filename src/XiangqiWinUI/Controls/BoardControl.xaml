@@ -1,0 +1,19 @@
+<UserControl
+    x:Class="XiangqiWinUI.Controls.BoardControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border
+        BorderBrush="{StaticResource WoodDarkBrush}"
+        BorderThickness="10"
+        CornerRadius="6">
+        <Viewbox Stretch="Uniform" MaxWidth="568" MaxHeight="628">
+            <Canvas
+                x:Name="RootCanvas"
+                Width="568"
+                Height="628"
+                Background="{StaticResource BoardBackgroundBrush}"
+                Tapped="OnCanvasTapped" />
+        </Viewbox>
+    </Border>
+</UserControl>
